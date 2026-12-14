@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr" data-theme="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     
     <!-- SEO Meta Tags -->
     <title>Riyan Public School Babawayil Ganderbal</title>
@@ -109,8 +109,10 @@
         }
 
         html {
-            
             -webkit-overflow-scrolling: touch;
+            overflow-x: hidden;
+            max-width: 100%;
+            -webkit-text-size-adjust: 100%;
         }
 
         html[lang="ur"] body,
@@ -127,6 +129,9 @@
             color: var(--text-main);
             line-height: 1.7;
             overflow-x: hidden;
+            overflow-x: clip;
+            max-width: 100%;
+            position: relative;
             -webkit-font-smoothing: antialiased;
             text-rendering: optimizeSpeed;
         }
@@ -1045,7 +1050,8 @@
         /* Always-Floating Call & WhatsApp + Scroll-to-Top Arrow */
         .whatsapp-float, .call-float, .fast-top-arrow {
             position: fixed;
-            right: 20px;
+            right: calc(16px + env(safe-area-inset-right, 0px));
+            left: auto;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -1053,11 +1059,14 @@
             color: #ffffff;
             text-decoration: none;
             z-index: 9995;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+            visibility: visible;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
         }
 
         .fast-top-arrow {
-            bottom: 156px;
+            bottom: calc(156px + env(safe-area-inset-bottom, 0px));
             width: 48px;
             height: 48px;
             background: linear-gradient(135deg, #eab308, #facc15);
@@ -1077,7 +1086,7 @@
         }
 
         .call-float {
-            bottom: 90px;
+            bottom: calc(90px + env(safe-area-inset-bottom, 0px));
             width: 50px;
             height: 50px;
             background: linear-gradient(135deg, #1e3a8a, #3b82f6);
@@ -1085,7 +1094,7 @@
         }
 
         .whatsapp-float {
-            bottom: 22px;
+            bottom: calc(22px + env(safe-area-inset-bottom, 0px));
             width: 58px;
             height: 58px;
             background: linear-gradient(135deg, #25d366, #128c7e);
@@ -1111,8 +1120,8 @@
 .seat-bar{height:7px;border-radius:8px;background:rgba(148,163,184,.25);overflow:hidden;width:100%;margin-top:3px}
 .seat-bar i{display:block;height:100%;background:linear-gradient(90deg,#eab308,#22c55e)}
 .map-btns{display:flex;gap:10px;margin-top:12px}.map-btns a{flex:1;text-align:center;text-decoration:none;padding:11px;font-size:.85rem}
-.chat-fab{position:fixed;left:16px;bottom:88px;z-index:9990;width:56px;height:56px;border-radius:50%;border:1px solid var(--border-color);background:var(--accent-gold);color:#0b132b;font-size:1.4rem;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
-.chat-box{position:fixed;left:12px;right:12px;bottom:150px;max-width:400px;height:60vh;z-index:9991;display:none;flex-direction:column;background:var(--bg-color);border:1px solid var(--accent-gold);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.chat-fab{position:fixed;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:9990;width:56px;height:56px;border-radius:50%;border:1px solid var(--border-color);background:var(--accent-gold);color:#0b132b;font-size:1.4rem;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.chat-box{position:fixed;left:12px;right:80px;bottom:calc(90px + env(safe-area-inset-bottom,0px));max-width:400px;height:60vh;z-index:9991;display:none;flex-direction:column;background:var(--bg-color);border:1px solid var(--accent-gold);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .chat-box.open{display:flex}
 .chat-head{padding:12px 14px;background:var(--card-bg);color:var(--accent-gold);font-weight:700;display:flex;justify-content:space-between}
 .chat-head span{cursor:pointer}
@@ -1123,7 +1132,8 @@
 .chat-chips{display:flex;gap:6px;overflow-x:auto;padding:0 12px 8px}
 .chat-chips span{flex:0 0 auto;font-size:.74rem;border:1px solid var(--border-color);border-radius:20px;padding:5px 11px;cursor:pointer;color:var(--accent-gold)}
 .chat-in{display:flex;gap:6px;padding:8px;border-top:1px solid var(--border-color)}
-.chat-in input{flex:1;margin:0}
+.chat-in input{flex:1 1 auto;min-width:0;width:auto;margin:0}
+.chat-in .btn{flex:0 0 auto;width:48px;min-width:48px}
 
 .sec-sub{color:var(--text-muted);margin:6px 0 0;font-size:.92rem}
 .why-grid,.act-grid{display:grid;gap:14px;margin-top:20px}
@@ -1140,7 +1150,9 @@
 .check{list-style:none;margin-top:12px}.check li{padding:8px 0;border-bottom:1px dashed var(--border-color);font-size:.9rem}
 .check li::before{content:"\2713";color:var(--accent-gold);font-weight:800;margin-right:10px}
 .cal-row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px dashed var(--border-color);font-size:.88rem}
-.cal-row b{color:var(--accent-gold);white-space:nowrap}
+.cal-row{min-width:0}.cal-row>span{min-width:0}
+.cal-row b{color:var(--accent-gold);white-space:normal;overflow-wrap:anywhere;min-width:0;max-width:60%;text-align:right}
+.cal-row b:only-child{max-width:100%}
 
 .map-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;gap:8px;color:var(--accent-gold);font-weight:700;background:var(--card-bg)}
 .tbl{margin-top:16px}.tbl .cal-row span{flex:1}.tbl .cal-row small{color:var(--text-muted)}
@@ -1152,8 +1164,14 @@
 section{scroll-margin-top:84px}
 .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
+/* ===== RTL fixes ===== */
+[dir="rtl"] .steps{border-left:0;border-right:2px solid var(--border-color);padding-left:0;padding-right:18px}
+[dir="rtl"] .step::before{left:auto;right:-33px}
+[dir="rtl"] .check li::before{margin-right:0;margin-left:10px}
+[dir="rtl"] .cal-row b{text-align:left}
+img,video,canvas,svg,iframe{max-width:100%}
 #scrollBar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#facc15,#f472b6,#38bdf8);z-index:99999;pointer-events:none}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:12px;z-index:100000;opacity:0;transition:opacity .25s;pointer-events:none;font-size:.9rem;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:12px;z-index:100000;opacity:0;transition:opacity .25s;pointer-events:none;font-size:.9rem;max-width:90vw;text-align:center}
 .toast.show{opacity:1}
 .quiz-card{background:var(--card-bg);border:1px solid var(--border-color);border-radius:20px;padding:20px;margin-top:14px}
 .qz-top{display:flex;justify-content:space-between;font-size:.82rem;color:var(--text-muted);margin-bottom:10px}
